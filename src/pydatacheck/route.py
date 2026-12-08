@@ -1,4 +1,4 @@
-""" route.py """
+"""route.py"""
 
 
 def accept(data: object) -> None:

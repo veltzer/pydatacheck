@@ -2,7 +2,6 @@
 All configurations for pydatacheck
 """
 
-
 from pytconf import Config
 
 

@@ -2,7 +2,6 @@
 Check that .yaml files have correct names of movies
 """
 
-
 import importlib.util
 import os
 import pkgutil
@@ -16,7 +15,7 @@ if TYPE_CHECKING:
 
 
 def _get_cinemagoer_class():
-    """ import Cinemagoer lazily, shimming pkgutil.find_loader for Python 3.14+ """
+    """import Cinemagoer lazily, shimming pkgutil.find_loader for Python 3.14+"""
     # cinemagoer (imdb) still uses pkgutil.find_loader, removed in Python 3.14
     if not hasattr(pkgutil, "find_loader"):
         vars(pkgutil)["find_loader"] = importlib.util.find_spec
@@ -24,7 +23,7 @@ def _get_cinemagoer_class():
 
 
 def imdb_id_to_imdb_data(f_imdb_id: str, cache: MutableMapping[str, Any], get_cinemagoer: Callable[[], Any]):
-    """ cached version of getting title by imdb """
+    """cached version of getting title by imdb"""
     if f_imdb_id in cache:
         obj = cache[f_imdb_id]
     else:
@@ -35,7 +34,7 @@ def imdb_id_to_imdb_data(f_imdb_id: str, cache: MutableMapping[str, Any], get_ci
 
 
 def do_check_videos(files_to_check: list[str]) -> None:
-    """ main entry point """
+    """main entry point"""
     # the data repo keeps all its shelve caches under shelve/
     shelve_filename = os.path.join("shelve", "imdb_id_to_imdb_data.shelve")
     with shelve.open(shelve_filename) as cache:

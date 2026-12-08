@@ -1,4 +1,4 @@
-""" main.py """
+"""main.py"""
 
 import pylogconf.core
 from pytconf import config_arg_parse_and_launch, get_free_args, register_endpoint, register_main

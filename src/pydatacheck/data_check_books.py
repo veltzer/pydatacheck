@@ -2,7 +2,6 @@
 This code checks goodreads ids of books
 """
 
-
 import os
 import shelve
 from typing import TYPE_CHECKING, Any, Protocol
@@ -19,7 +18,7 @@ CHEKC_ID_FOR_EVERY_BOOK = True
 
 
 class Fetcher(Protocol):
-    """ What the checks need of a requests session. """
+    """What the checks need of a requests session."""
 
     def get(self, url: str) -> Any: ...
 
@@ -83,10 +82,12 @@ def simania_id_to_simania_data(f_simania_id: str, cache: MutableMapping[str, Any
 
 
 def do_check_books(files_to_check: list[str]) -> None:
-    """ main entry point """
+    """main entry point"""
     # the data repo keeps all its shelve caches under shelve/
-    with shelve.open(os.path.join("shelve", "goodreads_id_to_goodreads_data.shelve")) as cache_goodreads, \
-            shelve.open(os.path.join("shelve", "simania_id_to_simania_data.shelve")) as cache_simania:
+    with (
+        shelve.open(os.path.join("shelve", "goodreads_id_to_goodreads_data.shelve")) as cache_goodreads,
+        shelve.open(os.path.join("shelve", "simania_id_to_simania_data.shelve")) as cache_simania,
+    ):
         session = requests.Session()
         for file_to_check in files_to_check:
             with open(file_to_check, encoding="utf-8") as stream:
